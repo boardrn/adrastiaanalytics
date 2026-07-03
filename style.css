@@ -158,3 +158,78 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.container
   .hero-intro h1{font-size:clamp(2.15rem,10vw,3.25rem)}
   .hero-intro .hero-lead{font-size:1rem;line-height:1.62}
 }
+
+
+/* --- v6 mobile hero framing fix ---
+   Pulls the mobile crop slightly left and gives the first image panel more height
+   so the "INESCAPABLE DATA" lettering is not clipped as aggressively. */
+@media (max-width: 760px){
+  .hero-clean{
+    min-height: 72svh;
+  }
+
+  .hero-clean .hero-image-wrap img{
+    object-fit: cover;
+    object-position: 42% center;
+  }
+
+  .hero-clean .hero-vignette{
+    background:
+      linear-gradient(180deg,rgba(3,8,18,.02) 0%,rgba(3,8,18,.10) 62%,rgba(3,8,18,.36) 100%),
+      linear-gradient(90deg,rgba(3,8,18,.02) 0%,rgba(3,8,18,.00) 38%,rgba(3,8,18,.12) 100%);
+  }
+}
+
+@media (max-width: 430px){
+  .hero-clean{
+    min-height: 74svh;
+  }
+
+  .hero-clean .hero-image-wrap img{
+    object-position: 38% center;
+  }
+}
+
+@media (max-width: 390px){
+  .hero-clean .hero-image-wrap img{
+    object-position: 35% center;
+  }
+}
+
+
+/* --- v7 ultra-narrow mobile hero fix ---
+   On very narrow/pinched mobile widths, stop side-cropping entirely.
+   This preserves the full INESCAPABLE DATA lettering by showing the whole image width. */
+@media (max-width: 480px) {
+  .hero-clean {
+    min-height: auto;
+    background: #071225;
+    padding: 0;
+    display: block;
+  }
+
+  .hero-clean .hero-image-wrap {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-clean .hero-image-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    object-position: center top;
+    background: #071225;
+  }
+
+  .hero-clean .hero-vignette {
+    background: linear-gradient(
+      180deg,
+      rgba(3, 8, 18, 0.02) 0%,
+      rgba(3, 8, 18, 0.08) 78%,
+      rgba(3, 8, 18, 0.22) 100%
+    );
+  }
+}

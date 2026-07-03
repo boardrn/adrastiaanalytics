@@ -49,3 +49,12 @@ Mailing address included:
 6545 Market Ave N Ste 100
 Canton, OH 44721
 ```
+
+
+v6 mobile framing: mobile hero image crop adjusted left and slightly taller so the INESCAPABLE DATA lettering is less clipped while preserving the clean image-first intro.
+
+
+v7 ultra-mobile fix: at widths under 480px, the hero switches to contain-mode so the full image width is visible and the INESCAPABLE DATA lettering is not side-cropped.
+
+
+v8 update: packaged with the final generated hero artwork in assets/img001.png (centered text composition for improved mobile framing).
